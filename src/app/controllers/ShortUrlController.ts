@@ -18,7 +18,7 @@ class ShortUrlController {
     async store(request: Request, response: Response) {
         const { HOST, PORT } = process.env as IEnv;
 
-        const existsShort = await ShortUrl.findOne({ redirect: request.body.url}, {order: {createdAt: "DESC"}});
+        const existsShort = await ShortUrl.findOne({ where: { redirect: request.body.url }, order: { createdAt: "DESC" } });
         if (existsShort) {
             const isValid = await ShortUrl.varifyURLCode(existsShort.code)
             if(isValid) return response.status(201).json(renderShortUrl(existsShort));
@@ -36,7 +36,7 @@ class ShortUrlController {
 
             response.status(201).json(renderShortUrl(insertShortUrl));
         } catch (error) {
-            response.status(500).json({ error: error.message });
+            response.status(500).json({ error: error instanceof Error ? error.message : String(error) });
         }
     }
 }

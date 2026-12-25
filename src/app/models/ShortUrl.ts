@@ -37,7 +37,7 @@ export default class ShortUrl extends BaseEntity {
         const datetime = new Date().toISOString().slice(0, 10);
         return await this.find({
             where: {
-                code: code, createdAt: Between(`${datetime} 00:00:00`, `${datetime} 23:59:59`)
+                code: code, createdAt: Between(new Date(`${datetime}T00:00:00.000Z`), new Date(`${datetime}T23:59:59.000Z`))
             }
         })
     }

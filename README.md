@@ -4,9 +4,9 @@
 
 - ### **Pré-requisitos**
 
-  - É **necessário** possuir o **[Node.js](https://nodejs.org/en/)** instalado no computador
+  - É **necessário** possuir o **[Node.js](https://nodejs.org/en/)** 22.13+ (22 LTS), 24.11+ (24 LTS) ou 26+ instalado no computador
   - É **necessário** possuir o **[Git](https://git-scm.com/)** instalado e configurado no computador
-  - Também, é **preciso** ter um gerenciador de pacotes seja o **[NPM](https://www.npmjs.com/)** ou **[Yarn](https://yarnpkg.com/)**.
+  - Também, é **preciso** ter o gerenciador **[NPM](https://www.npmjs.com/)**. O package-lock.json é o lockfile canônico.
 
 1. Faça um clone do repositório:
 
@@ -19,7 +19,7 @@
 ```sh
     Renomear .env.exemple para .env e adicionar configurações de banco de amboente
 
-    TYPEORM_CONNECTION=  ## Driver DB "mysql"|"postgres"|"sqlite"|"oracle"
+    TYPEORM_CONNECTION=  ## Driver DB "mysql"|"mariadb"
     TYPEORM_HOST= ## host Database | exemplo 127.0.0.1
     TYPEORM_USERNAME= ## Nome do usuário do banco
     TYPEORM_PASSWORD= ## Senha do banco de dados
@@ -33,9 +33,6 @@
     ## As demais configurações são padrões do projeto
     TYPEORM_SYNCHRONIZE=false
     TYPEORM_LOGGING=false
-    TYPEORM_ENTITIES="src/app/models/*.ts"
-    TYPEORM_MIGRATIONS="src/database/migrations/*.ts"
-    TYPEORM_MIGRATIONS_DIR="src/database/migrations"
 
 
 ```
@@ -44,12 +41,12 @@
 
 ```sh
     # Instalando as dependências do projeto.
-    $ yarn # ou npm install
+    $ npm ci
     # Configurando o banco de dados e criando as tabelas.
-    $ yarn typeorm migration:run
+    $ npm run typeorm -- migration:run
 
     # Inicie a API
-    $ yarn dev # ou npm run dev
+    $ npm run dev
 ```
 
 4. Executando no postman:
@@ -62,8 +59,11 @@
 5. Executando testes:
 
 ```sh
-    # Executando todos os testes.
-    $ yarn  test
+    # Executando todos os testes (a integração requer uma instância de banco de testes e a API local).
+    $ npm test
+
+    # Somente testes unitários, sem banco:
+    $ npm test -- src/tests/unit/gerationShort.test.ts
 ```
 
 
